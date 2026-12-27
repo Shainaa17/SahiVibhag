@@ -39,7 +39,7 @@ export default function About() {
       <div className="card" style={{ marginBottom: "1rem" }}>
         <h2>Pipeline Overview</h2>
         <img
-          src="/figures/01_pipeline_diagram.png"
+          src="./figures/01_pipeline_diagram.png"
           alt="SahiVibhag pipeline diagram"
           style={{ width: "100%", borderRadius: "8px", border: "1px solid var(--border)" }}
         />

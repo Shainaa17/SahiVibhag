@@ -40,7 +40,7 @@ export default function Experiments() {
               <h2 style={{ marginBottom: 0 }}>{fig.title}</h2>
               <span className="badge badge-indigo">{fig.tag}</span>
             </div>
-            <img src={`/figures/${fig.file}`} alt={fig.title} loading="lazy" />
+            <img src={`./figures/${fig.file}`} alt={fig.title} loading="lazy" />
             <p className="fig-note">{fig.note}</p>
           </article>
         ))}

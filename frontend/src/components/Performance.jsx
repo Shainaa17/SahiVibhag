@@ -90,7 +90,7 @@ export default function Performance() {
         <div className="card">
           <h2>Original Comparison Figure &amp; Ablations</h2>
           <img
-            src="/figures/10_ml_vs_dnn.png"
+            src="./figures/10_ml_vs_dnn.png"
             alt="Traditional ML vs Scratch NumPy DNN"
             style={{ width: "100%", borderRadius: "8px", border: "1px solid var(--border)", marginBottom: "0.9rem" }}
           />
