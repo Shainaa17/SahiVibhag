@@ -1,0 +1,7 @@
+model,best_params,cv_macro_f1,val_macro_f1,accuracy,precision_macro,recall_macro,macro_f1,weighted_f1,roc_auc_macro,train_time_s,inference_time_s
+KNN,"{""n_neighbors"": 11, ""weights"": ""distance""}",0.7923,0.756,0.695,0.7678,0.697,0.6985,0.7024,0.9264,13.033,1.981
+Decision Tree,"{""max_depth"": 15, ""min_samples_split"": 2}",0.8036,0.7879,0.7954,0.8256,0.7958,0.7982,0.798,0.9095,1.847,0.0011
+Random Forest,"{""max_depth"": null, ""n_estimators"": 400}",0.9205,0.9278,0.9035,0.9067,0.9031,0.9023,0.9033,0.9943,26.241,0.2577
+Naive Bayes,"{""alpha"": 1.0}",0.9467,0.9438,0.9459,0.946,0.9461,0.9458,0.9459,0.9963,0.328,0.0013
+Logistic Regression,"{""C"": 1.0}",0.9378,0.9394,0.9305,0.9319,0.931,0.9304,0.9305,0.9945,6.873,0.0022
+SVM (LinearSVC),"{""C"": 1.0}",0.9365,0.9396,0.9305,0.9316,0.9313,0.9301,0.9306,0.9919,0.821,0.0006

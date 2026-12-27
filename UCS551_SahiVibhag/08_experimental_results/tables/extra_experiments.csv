@@ -1,0 +1,7 @@
+experiment,condition,accuracy,macro_f1
+Minister masking (Logistic Regression),Ministry masked only,0.9305,0.9301
+Minister masking (Logistic Regression),Ministry + Minister masked,0.9305,0.9307
+Minister masking (LinearSVC),Ministry masked only,0.9305,0.9301
+Minister masking (LinearSVC),Ministry + Minister masked,0.9344,0.9338
+Hindi->Punjabi zero-shot,Raw Gurmukhi,0.1392,0.0367
+Hindi->Punjabi zero-shot,Gurmukhi->Devanagari,0.5918,0.5862

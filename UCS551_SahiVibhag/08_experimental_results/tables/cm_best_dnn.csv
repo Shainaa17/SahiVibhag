@@ -1,0 +1,9 @@
+,Agriculture,Education,Finance,Health,Labour,Railways,Road Transport,Rural Development
+Agriculture,26,1,0,2,1,0,0,4
+Education,1,29,1,1,0,0,0,1
+Finance,1,0,30,0,0,1,1,1
+Health,3,2,0,25,0,0,0,0
+Labour,0,0,0,0,32,0,1,0
+Railways,0,0,0,1,0,28,1,0
+Road Transport,0,1,0,0,1,0,35,0
+Rural Development,1,0,0,0,0,0,1,26

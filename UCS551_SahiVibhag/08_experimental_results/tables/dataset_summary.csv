@@ -1,0 +1,9 @@
+class,hi_train,hi_val,hi_test,hi_total,pa_total,mean_words,mean_chars
+Agriculture,112,32,34,178,43,162.6,935.0
+Health,116,28,30,174,45,164.1,981.0
+Railways,107,33,30,170,43,159.8,931.0
+Education,112,32,33,177,45,154.0,913.9
+Finance,116,33,34,183,45,182.9,1070.9
+Road Transport,110,30,37,177,37,170.9,1019.1
+Rural Development,114,33,28,175,22,169.5,983.6
+Labour,110,28,33,171,36,155.6,917.9

@@ -1,0 +1,5 @@
+activation,init,final_train_loss,final_val_loss,best_val_acc,best_val_f1,train_time_s
+Sigmoid,xavier,0.0215,0.2588,0.9438,0.9445,3.903
+Tanh,xavier,0.0022,0.2951,0.9317,0.9329,5.206
+ReLU,he,0.0015,0.3843,0.8876,0.8867,3.804
+Leaky ReLU,he,0.0014,0.3792,0.8876,0.8872,3.888
