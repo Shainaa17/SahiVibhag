@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP-VOICE-005",
+  "status": "documented_matrix",
+  "browsers": [
+    {
+      "browser": "Google Chrome (Desktop/Android)",
+      "web_speech_api": "Supported (webkitSpeechRecognition)",
+      "hi_IN": "Supported",
+      "pa_IN": "Device/OS dependent",
+      "fallback": "N/A"
+    },
+    {
+      "browser": "Microsoft Edge (Desktop)",
+      "web_speech_api": "Supported (webkitSpeechRecognition)",
+      "hi_IN": "Supported",
+      "pa_IN": "Device/OS dependent",
+      "fallback": "N/A"
+    },
+    {
+      "browser": "Mozilla Firefox",
+      "web_speech_api": "Limited / Disabled by default",
+      "hi_IN": "Unavailable",
+      "pa_IN": "Unavailable",
+      "fallback": "Type Complaint mode"
+    },
+    {
+      "browser": "Safari (macOS/iOS)",
+      "web_speech_api": "Partial",
+      "hi_IN": "Partial",
+      "pa_IN": "Unverified",
+      "fallback": "Type Complaint mode"
+    }
+  ]
+}

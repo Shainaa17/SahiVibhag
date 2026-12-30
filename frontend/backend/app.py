@@ -1,101 +1,85 @@
+"""SahiVibhag 2.0 Flask API entry point."""
+
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.naive_bayes import ComplementNB
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-PROJECT_ROOT = REPO_ROOT / "UCS551_SahiVibhag"
-sys.path.insert(0, str(PROJECT_ROOT / "04_preprocessing_notebook"))
+BACKEND_DIR = Path(__file__).resolve().parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
-from text_utils import clean_text, detect_language, gurmukhi_to_devanagari, indic_tokenize
-
-TRAIN_CSV = PROJECT_ROOT / "02_processed_dataset" / "hindi_train.csv"
-
-
-def tokenize_fn(text):
-    return indic_tokenize(text, remove_stopwords=True, min_len=2)
-
-
-def load_model():
-    df = pd.read_csv(TRAIN_CSV)
-    classes = sorted(df["ministry"].unique().tolist())
-    c2i = {c: i for i, c in enumerate(classes)}
-    y = df["ministry"].map(c2i).values
-    vec = CountVectorizer(
-        tokenizer=tokenize_fn,
-        token_pattern=None,
-        ngram_range=(1, 2),
-        min_df=2,
-        max_features=20000,
-    )
-    X = vec.fit_transform(df["text"].fillna(""))
-    clf = ComplementNB(alpha=1.0)
-    clf.fit(X, y)
-    return vec, clf, classes, len(df)
+from db import init_db
+from routes.admin import admin_bp
+from routes.complaint import complaint_bp
+from routes.explain import explain_bp
+from routes.feedback import feedback_bp
+from routes.language import language_bp
+from services.model_registry_service import ensure_baseline_registered
+from services.model_service import get_model_bundle
 
 
-app = Flask(__name__)
-CORS(app)
-VEC, CLF, CLASSES, N_TRAIN = load_model()
+def create_app() -> Flask:
+    app = Flask(__name__)
+    CORS(app)
+
+    # Eagerly initialize the shared model bundle and SQLite registry
+    bundle = get_model_bundle()
+    init_db()
+    ensure_baseline_registered()
+
+    @app.get("/api/health")
+    def health():
+        return jsonify({
+            "status": "ok",
+            "model": bundle.model_name,
+            "model_version": bundle.model_version,
+            "train_samples": bundle.n_train,
+            "vocabulary_size": bundle.n_features,
+            "classes": bundle.classes,
+            "note": (
+                "Fitted on hindi_train.csv at startup because no serialized "
+                ".pkl/.joblib artifact exists in the repo."
+            ),
+        })
+
+    @app.post("/api/predict")
+    def predict():
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Invalid JSON payload. Expected an object with a 'text' field."}), 400
+
+        raw_text = payload.get("text")
+        if raw_text is None or not isinstance(raw_text, str):
+            return jsonify({"error": "Field 'text' is required and must be a string."}), 400
+
+        lang = payload.get("language", "hi")
+        if not isinstance(lang, str):
+            lang = "hi"
+
+        norm_method = str(payload.get("normalization_method", "language_aware")).strip().lower()
+        if norm_method not in {"none", "transliteration", "language_aware"}:
+            return jsonify({"error": "Invalid 'normalization_method'."}), 400
+
+        try:
+            prepared = bundle.prepare_input(raw_text, language=lang, normalization_method=norm_method)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+        return jsonify(bundle.predict(prepared))
+
+    app.register_blueprint(explain_bp)
+    app.register_blueprint(language_bp)
+    app.register_blueprint(complaint_bp)
+    app.register_blueprint(feedback_bp)
+    app.register_blueprint(admin_bp)
+    return app
 
 
-@app.get("/api/health")
-def health():
-    return jsonify({
-        "status": "ok",
-        "model": "BoW + ComplementNB (alpha=1.0)",
-        "train_samples": N_TRAIN,
-        "classes": CLASSES,
-        "note": "Fitted on hindi_train.csv at startup because no serialized .pkl/.joblib artifact exists in the repo.",
-    })
-
-
-@app.post("/api/predict")
-def predict():
-    payload = request.get_json(silent=True) or {}
-    raw_text = str(payload.get("text") or "").strip()
-    lang = str(payload.get("language") or "hi").lower()
-
-    if len(raw_text) < 10:
-        return jsonify({"error": "Please enter at least 10 characters of Hindi or Punjabi text."}), 400
-
-    detected = detect_language(raw_text)
-    cleaned = clean_text("", raw_text, mask_ministry=True, mask_minister=False, max_sentences=10)
-    used_transliteration = False
-    model_input = cleaned
-    if lang == "pa" or detected == "pa":
-        model_input = gurmukhi_to_devanagari(cleaned)
-        used_transliteration = True
-
-    tokens = tokenize_fn(model_input)
-    if not tokens:
-        return jsonify({"error": "No valid Indic tokens remained after preprocessing and stopword removal."}), 400
-
-    X_in = VEC.transform([model_input])
-    probs = CLF.predict_proba(X_in)[0]
-    order = np.argsort(probs)[::-1]
-    top_idx = int(order[0])
-
-    top_classes = [
-        {"ministry": CLASSES[int(i)], "probability": round(float(probs[int(i)]), 4)}
-        for i in order
-    ]
-
-    return jsonify({
-        "predicted_ministry": CLASSES[top_idx],
-        "confidence": round(float(probs[top_idx]), 4),
-        "probabilities": top_classes,
-        "detected_language": detected,
-        "selected_language": lang,
-        "used_transliteration": used_transliteration,
-        "token_count": len(tokens),
-        "model": "BoW + ComplementNB (alpha=1.0)",
-    })
+app = create_app()
 
 
 if __name__ == "__main__":

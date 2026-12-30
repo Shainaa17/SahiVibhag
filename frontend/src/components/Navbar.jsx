@@ -3,6 +3,7 @@ const TABS = [
   { id: "classify", label: "Live Classification" },
   { id: "performance", label: "Model Performance" },
   { id: "experiments", label: "Experiments" },
+  { id: "admin", label: "Admin / Active Learning" },
   { id: "about", label: "About" },
 ];
 

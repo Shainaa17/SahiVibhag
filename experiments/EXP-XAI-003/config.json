@@ -1,0 +1,5 @@
+{
+  "experiment_id": "EXP-XAI-003",
+  "determinism_samples": 50,
+  "top_k": 10
+}

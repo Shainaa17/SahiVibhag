@@ -1,0 +1,38 @@
+{
+  "experiment_id": "EXP-LANG-003",
+  "results": [
+    {
+      "n": 16,
+      "method": "none",
+      "accuracy": 0.125,
+      "macro_precision": 0.0156,
+      "macro_recall": 0.125,
+      "macro_f1": 0.0278,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 0.6189
+    },
+    {
+      "n": 16,
+      "method": "transliteration",
+      "accuracy": 0.375,
+      "macro_precision": 0.4554,
+      "macro_recall": 0.375,
+      "macro_f1": 0.3819,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 0.7317
+    },
+    {
+      "n": 16,
+      "method": "language_aware",
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "mean_latency_ms": 0.7004
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+prid,true_ministry,pred_ministry,is_error,top_score,margin,entropy,flagged,decision_score
+2210426,Finance,Finance,0,0.9962,0.9941,0.0286,0,712.3509
+2211757,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1243.2418
+2211830,Rural Development,Rural Development,0,1.0,1.0,0.0,0,688.9231
+2212106,Labour,Labour,0,1.0,1.0,0.0,0,1193.1306
+2212121,Health,Health,0,1.0,1.0,0.0,0,837.637
+2212182,Labour,Labour,0,1.0,1.0,0.0,0,1102.1423
+2212239,Agriculture,Rural Development,1,1.0,1.0,0.0,0,1522.1736
+2212733,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1293.3192
+2212985,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1124.3637
+2213019,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1278.049
+2213697,Education,Education,0,1.0,1.0,0.0,0,984.0337
+2213895,Rural Development,Rural Development,0,0.9431,0.8862,0.2184,0,1137.4016
+2213993,Education,Education,0,1.0,1.0,0.0,0,870.8391
+2214117,Finance,Health,1,0.536,0.2096,1.1187,1,695.2019
+2214209,Education,Education,0,1.0,1.0,0.0,0,788.3893
+2214225,Rural Development,Agriculture,1,0.9999,0.9998,0.001,0,725.4144
+2214314,Agriculture,Agriculture,0,0.9965,0.993,0.0233,0,664.3352
+2214319,Education,Education,0,1.0,1.0,0.0,0,1128.5368
+2214620,Education,Education,0,1.0,1.0,0.0,0,737.9478
+2214632,Rural Development,Rural Development,0,1.0,1.0,0.0,0,820.739
+2215528,Finance,Finance,0,1.0,1.0,0.0,0,1014.44
+2216436,Labour,Labour,0,1.0,1.0,0.0,0,1085.2156
+2216503,Railways,Railways,0,1.0,1.0,0.0,0,655.292
+2217142,Education,Education,0,1.0,1.0,0.0,0,789.1126
+2217249,Rural Development,Rural Development,0,0.9998,0.9996,0.0019,0,1062.289
+2217617,Finance,Finance,0,1.0,1.0,0.0,0,398.8091
+2218006,Education,Education,0,1.0,1.0,0.0,0,1019.7567
+2218196,Education,Education,0,1.0,1.0,0.0,0,1146.9181
+2218454,Health,Health,0,1.0,1.0,0.0,0,926.4547
+2218512,Rural Development,Rural Development,0,1.0,1.0,0.0,0,979.9855
+2218901,Labour,Labour,0,1.0,1.0,0.0,0,933.6978
+2219789,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1132.3179
+2219866,Finance,Labour,1,0.9578,0.9351,0.2306,0,786.8538
+2219939,Finance,Finance,0,1.0,1.0,0.0,0,1083.8436
+2219972,Finance,Finance,0,1.0,1.0,0.0,0,1032.4412
+2220136,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1221.1803
+2220418,Labour,Labour,0,1.0,1.0,0.0,0,692.779
+2220895,Finance,Finance,0,1.0,1.0,0.0,0,1070.6102
+2221128,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1310.7656
+2221270,Agriculture,Agriculture,0,1.0,1.0,0.0,0,776.26
+2221400,Finance,Finance,0,1.0,1.0,0.0,0,1156.6063
+2221423,Finance,Finance,0,1.0,1.0,0.0,0,1222.1363
+2221426,Finance,Finance,0,1.0,1.0,0.0,0,706.3468
+2221430,Finance,Finance,0,1.0,1.0,0.0,0,964.4423
+2221442,Finance,Finance,0,1.0,1.0,0.0,0,1497.7395
+2222323,Labour,Labour,0,1.0,1.0,0.0,0,943.2781
+2222327,Road Transport,Road Transport,0,1.0,1.0,0.0,0,876.9245
+2222354,Labour,Labour,0,1.0,1.0,0.0,0,1063.663
+2222540,Health,Health,0,1.0,1.0,0.0,0,1046.5131
+2222923,Agriculture,Finance,1,0.9983,0.9967,0.0119,0,820.0819
+2223451,Railways,Railways,0,1.0,1.0,0.0,0,790.5416
+2224027,Labour,Labour,0,1.0,1.0,0.0,0,648.0136
+2224109,Railways,Railways,0,1.0,1.0,0.0,0,563.7229
+2224617,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1256.866
+2224643,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1528.4923
+2224683,Railways,Railways,0,1.0,1.0,0.0,0,1321.467
+2224706,Railways,Railways,0,1.0,1.0,0.0,0,655.8766
+2224794,Railways,Railways,0,1.0,1.0,0.0,0,1056.193
+2224795,Health,Health,0,1.0,1.0,0.0,0,1485.3239
+2224984,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1039.6423
+2225073,Finance,Finance,0,1.0,1.0,0.0,0,602.0637
+2225662,Railways,Railways,0,1.0,1.0,0.0,0,1076.5091
+2226058,Rural Development,Rural Development,0,1.0,1.0,0.0,0,815.3911
+2226133,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1018.7667
+2226588,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1263.7484
+2226796,Education,Education,0,1.0,1.0,0.0,0,710.8709
+2226885,Health,Health,0,1.0,1.0,0.0,0,884.5591
+2227214,Labour,Labour,0,1.0,1.0,0.0,0,817.7641
+2227237,Railways,Railways,0,1.0,1.0,0.0,0,835.7084
+2227246,Finance,Finance,0,1.0,1.0,0.0,0,1060.0654
+2227295,Labour,Labour,0,1.0,1.0,0.0,0,707.3418
+2227348,Education,Education,0,1.0,1.0,0.0,0,1117.4479
+2227711,Railways,Railways,0,1.0,1.0,0.0,0,1429.5803
+2228114,Road Transport,Road Transport,0,1.0,1.0,0.0,0,930.0775
+2228126,Health,Health,0,1.0,1.0,0.0,0,1280.968
+2229152,Road Transport,Road Transport,0,1.0,1.0,0.0,0,889.6374
+2229158,Labour,Labour,0,1.0,1.0,0.0,0,1619.0598
+2229327,Health,Health,0,1.0,1.0,0.0,0,1044.1973
+2229504,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1711.8321
+2229641,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1086.0865
+2230100,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1026.9845
+2230287,Finance,Finance,0,1.0,1.0,0.0,0,834.58
+2230660,Agriculture,Agriculture,0,1.0,1.0,0.0,0,928.5328
+2230867,Health,Health,0,1.0,1.0,0.0,0,656.1335
+2231113,Railways,Railways,0,0.9997,0.9996,0.0031,0,915.9029
+2231407,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1049.3706
+2231807,Agriculture,Agriculture,0,1.0,1.0,0.0,0,934.2935
+2231808,Finance,Finance,0,1.0,1.0,0.0,0,817.505
+2231811,Labour,Labour,0,1.0,1.0,0.0,0,816.1809
+2232297,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1110.788
+2232733,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1241.3496
+2232792,Rural Development,Rural Development,0,1.0,1.0,0.0,0,848.4886
+2232933,Health,Health,0,1.0,1.0,0.0,0,998.2411
+2233198,Railways,Railways,0,1.0,1.0,0.0,0,899.5718
+2233651,Labour,Labour,0,1.0,1.0,0.0,0,1137.7107
+2234045,Finance,Finance,0,1.0,1.0,0.0,0,1412.4191
+2234061,Education,Education,0,1.0,1.0,0.0,0,878.5122
+2234118,Education,Education,0,1.0,1.0,0.0,0,617.6556
+2234690,Labour,Labour,0,1.0,1.0,0.0,0,1141.5518
+2234743,Railways,Railways,0,1.0,1.0,0.0,0,774.2483
+2235164,Road Transport,Road Transport,0,1.0,1.0,0.0,0,971.279
+2235233,Railways,Railways,0,1.0,1.0,0.0,0,1067.8514
+2236936,Rural Development,Rural Development,0,0.5623,0.1249,0.6878,1,774.9338
+2237463,Health,Health,0,0.9933,0.9866,0.0402,0,932.8863
+2237566,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1129.6584
+2237567,Railways,Railways,0,1.0,1.0,0.0,0,1005.7364
+2237694,Finance,Finance,0,0.9737,0.9497,0.1288,0,998.2019
+2237701,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1218.6193
+2237780,Rural Development,Rural Development,0,0.9991,0.9982,0.0072,0,1146.309
+2237913,Health,Health,0,1.0,1.0,0.0,0,1515.6306
+2237963,Agriculture,Finance,1,1.0,1.0,0.0,0,1075.2109
+2238090,Labour,Labour,0,1.0,1.0,0.0,0,1052.8285
+2238494,Railways,Railways,0,1.0,1.0,0.0,0,651.1543
+2238690,Railways,Railways,0,1.0,1.0,0.0,0,814.1917
+2239750,Health,Health,0,1.0,1.0,0.0,0,884.8844
+2240048,Railways,Railways,0,1.0,1.0,0.0,0,4162.7675
+2240121,Agriculture,Agriculture,0,1.0,1.0,0.0,0,673.7078
+2241550,Agriculture,Agriculture,0,1.0,1.0,0.0,0,672.5631
+2241920,Railways,Railways,0,1.0,1.0,0.0,0,718.8064
+2242882,Health,Health,0,1.0,1.0,0.0,0,713.4381
+2243023,Education,Education,0,1.0,1.0,0.0,0,875.4552
+2243024,Education,Education,0,1.0,1.0,0.0,0,1458.1794
+2243304,Labour,Labour,0,1.0,1.0,0.0,0,842.5205
+2243413,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1151.7674
+2243419,Finance,Finance,0,1.0,1.0,0.0,0,1096.8259
+2243775,Rural Development,Education,1,0.9993,0.9986,0.0058,0,1169.9459
+2244069,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1070.2905
+2244135,Finance,Finance,0,1.0,1.0,0.0,0,1022.6013
+2244343,Education,Education,0,1.0,1.0,0.0,0,921.1745
+2244351,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1247.8917
+2244512,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1153.3645
+2244513,Rural Development,Rural Development,0,1.0,1.0,0.0,0,964.5161
+2244609,Health,Health,0,1.0,1.0,0.0,0,1107.1515
+2244814,Finance,Finance,0,0.9998,0.9996,0.0019,0,672.5607
+2245769,Railways,Railways,0,1.0,1.0,0.0,0,701.2686
+2245976,Finance,Road Transport,1,0.4948,0.0117,0.7863,1,1176.0323
+2246313,Railways,Railways,0,1.0,1.0,0.0,0,1156.1434
+2246376,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1013.3521
+2246920,Finance,Finance,0,1.0,1.0,0.0,0,1222.0314
+2246944,Agriculture,Agriculture,0,0.9999,0.9999,0.0,0,726.4138
+2247442,Finance,Finance,0,1.0,1.0,0.0,0,679.8981
+2247702,Finance,Finance,0,1.0,1.0,0.0,0,1870.9126
+2247939,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1202.4404
+2248636,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1039.8957
+2248729,Railways,Railways,0,1.0,1.0,0.0,0,2484.5227
+2248875,Health,Finance,1,0.9963,0.9933,0.0262,0,638.2743
+2249456,Railways,Railways,0,1.0,1.0,0.0,0,861.5185
+2249617,Labour,Labour,0,1.0,1.0,0.0,0,790.301
+2249772,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1651.1577
+2250399,Education,Education,0,1.0,1.0,0.0,0,1080.6539
+2250537,Railways,Railways,0,1.0,1.0,0.0,0,370.666
+2250585,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1468.4364
+2250820,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1178.8418
+2251478,Health,Health,0,1.0,1.0,0.0,0,888.6944
+2251606,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1064.3935
+2251691,Health,Health,0,1.0,1.0,0.0,0,687.6805
+2251736,Health,Health,0,1.0,1.0,0.0,0,1139.0203
+2251984,Road Transport,Road Transport,0,1.0,1.0,0.0,0,846.6469
+2252370,Health,Health,0,1.0,1.0,0.0,0,1236.5127
+2252400,Finance,Finance,0,0.9765,0.9641,0.1378,0,749.0704
+2253100,Railways,Railways,0,0.9955,0.9916,0.0298,0,755.3237
+2253239,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1105.8799
+2253602,Railways,Railways,0,1.0,1.0,0.0,0,762.4944
+2253923,Railways,Railways,0,1.0,1.0,0.0,0,950.3072
+2254214,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1560.2285
+2254317,Labour,Labour,0,1.0,1.0,0.0,0,714.8344
+2254324,Rural Development,Rural Development,0,0.9999,0.9998,0.001,0,1191.2934
+2254670,Railways,Railways,0,0.9455,0.891,0.2116,0,890.0375
+2254988,Health,Health,0,1.0,1.0,0.0,0,812.8567
+2255263,Labour,Labour,0,1.0,1.0,0.0,0,721.808
+2255894,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1373.0981
+2256017,Labour,Labour,0,1.0,1.0,0.0,0,772.802
+2256023,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1650.5276
+2256214,Labour,Labour,0,1.0,1.0,0.0,0,541.5496
+2256230,Education,Education,0,1.0,1.0,0.0,0,1204.5783
+2256251,Rural Development,Rural Development,0,0.9997,0.9995,0.0029,0,1367.1455
+2256338,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1118.1938
+2256578,Health,Health,0,1.0,1.0,0.0,0,1300.2424
+2256711,Finance,Finance,0,1.0,1.0,0.0,0,901.9003
+2256753,Finance,Finance,0,1.0,1.0,0.0,0,1500.1632
+2257324,Labour,Labour,0,1.0,1.0,0.0,0,920.2961
+2258193,Education,Education,0,1.0,1.0,0.0,0,883.9095
+2258339,Health,Health,0,1.0,1.0,0.0,0,1122.0074
+2258874,Labour,Labour,0,1.0,1.0,0.0,0,1193.9921
+2259481,Railways,Railways,0,1.0,1.0,0.0,0,927.8384
+2259736,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1249.4487
+2260011,Railways,Railways,0,1.0,1.0,0.0,0,1039.7471
+2260663,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1217.2467
+2260900,Education,Education,0,1.0,1.0,0.0,0,788.9991
+2261635,Railways,Railways,0,1.0,1.0,0.0,0,1170.963
+2261726,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1323.829
+2261803,Education,Education,0,1.0,1.0,0.0,0,1158.6865
+2262706,Railways,Railways,0,1.0,1.0,0.0,0,795.6957
+2262964,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1450.0792
+2263486,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1293.0349
+2263611,Health,Health,0,1.0,1.0,0.0,0,947.358
+2263756,Education,Education,0,1.0,1.0,0.0,0,1195.5142
+2264082,Finance,Finance,0,1.0,1.0,0.0,0,682.9777
+2264220,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1106.8376
+2264654,Education,Education,0,1.0,1.0,0.0,0,699.1025
+2264724,Health,Health,0,1.0,1.0,0.0,0,1090.9299
+2264804,Education,Education,0,1.0,1.0,0.0,0,1103.5591
+2264848,Education,Education,0,1.0,1.0,0.0,0,1251.67
+2265118,Education,Education,0,1.0,1.0,0.0,0,1114.8334
+2265343,Labour,Education,1,0.9999,0.9998,0.001,0,1011.065
+2265572,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1649.4519
+2265584,Education,Education,0,1.0,1.0,0.0,0,1387.6958
+2265949,Education,Education,0,1.0,1.0,0.0,0,981.7087
+2266227,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1106.4317
+2266695,Health,Health,0,1.0,1.0,0.0,0,718.1714
+2266759,Finance,Finance,0,1.0,1.0,0.0,0,1023.544
+2266800,Finance,Finance,0,1.0,1.0,0.0,0,854.8068
+2267015,Road Transport,Road Transport,0,0.518,0.2589,1.0431,1,381.1758
+2267033,Labour,Labour,0,1.0,1.0,0.0,0,958.6357
+2267062,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1021.6631
+2267537,Labour,Health,1,0.9309,0.8618,0.2513,0,1303.7722
+2268435,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1117.389
+2268720,Education,Education,0,1.0,1.0,0.0,0,1024.2741
+2268993,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1022.6786
+2268997,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1475.8216
+2269091,Education,Education,0,1.0,1.0,0.0,0,700.489
+2270429,Agriculture,Rural Development,1,1.0,1.0,0.0,0,1136.9937
+2270674,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1012.9797
+2270775,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1310.5984
+2270938,Education,Education,0,1.0,1.0,0.0,0,923.5161
+2271329,Railways,Railways,0,1.0,1.0,0.0,0,799.2066
+2272071,Labour,Labour,0,1.0,1.0,0.0,0,1160.3327
+2272338,Education,Education,0,1.0,1.0,0.0,0,904.7916
+2272487,Agriculture,Agriculture,0,1.0,1.0,0.0,0,1626.4298
+2272768,Education,Education,0,0.9971,0.9953,0.0223,0,552.8744
+2273702,Road Transport,Road Transport,0,1.0,1.0,0.0,0,938.4232
+2274477,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1529.0564
+2275117,Railways,Railways,0,1.0,1.0,0.0,0,912.8973
+2276121,Rural Development,Rural Development,0,1.0,1.0,0.0,0,791.5831
+2277312,Labour,Labour,0,1.0,1.0,0.0,0,1068.7388
+2277716,Road Transport,Road Transport,0,1.0,1.0,0.0,0,765.4921
+2277743,Rural Development,Agriculture,1,0.9997,0.9994,0.0027,0,1537.6692
+2278020,Agriculture,Agriculture,0,1.0,1.0,0.0,0,895.7893
+2278134,Health,Health,0,0.7494,0.5203,0.6457,0,811.8358
+2278636,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1173.7377
+2278896,Rural Development,Rural Development,0,1.0,1.0,0.0,0,1362.081
+2279096,Rural Development,Rural Development,0,1.0,1.0,0.0,0,969.1267
+2279141,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1526.2595
+2279159,Health,Health,0,1.0,1.0,0.0,0,1600.5198
+2279252,Health,Health,0,1.0,1.0,0.0,0,1208.7062
+2279459,Road Transport,Road Transport,0,1.0,1.0,0.0,0,1095.265
+2279529,Finance,Finance,0,1.0,1.0,0.0,0,1097.6134
+2279564,Rural Development,Agriculture,1,1.0,1.0,0.0,0,994.3676
+2282870,Agriculture,Agriculture,0,1.0,1.0,0.0,0,985.5653

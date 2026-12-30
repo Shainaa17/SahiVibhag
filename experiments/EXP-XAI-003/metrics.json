@@ -1,0 +1,13 @@
+{
+  "experiment_id": "EXP-XAI-003",
+  "determinism_trials": 50,
+  "determinism_exact_matches": 50,
+  "determinism_rate": 1.0,
+  "hindi_mean_supporting_topk": 10.0,
+  "hindi_mean_opposing_topk": 9.95,
+  "punjabi_mean_supporting_topk": 9.45,
+  "punjabi_mean_opposing_topk": 8.52,
+  "linked_hi_pa_pairs_found": 16,
+  "linked_pair_agreement_rate": 0.875,
+  "linked_pair_mean_topk_jaccard": 0.1094
+}

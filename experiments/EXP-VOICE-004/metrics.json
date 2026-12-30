@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-VOICE-004",
+  "scope": "downstream_post_transcript_only",
+  "n_hindi_test": 259,
+  "mean_ms": 2.7755,
+  "p95_ms": 4.2823,
+  "max_ms": 5.9738,
+  "note": "Excludes browser Web Speech API network/streaming duration."
+}

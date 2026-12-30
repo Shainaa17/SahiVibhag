@@ -1,0 +1,13 @@
+{
+  "experiment_id": "EXP-XAI-001",
+  "hindi_test_n": 259,
+  "punjabi_n": 316,
+  "hindi_accuracy": 0.9459,
+  "hindi_mean_active_features": 81.87,
+  "hindi_mean_unigrams": 61.44,
+  "hindi_mean_bigrams": 20.43,
+  "hindi_mean_margin": 46.334,
+  "punjabi_accuracy_zero_shot": 0.7658,
+  "punjabi_mean_active_features": 24.43,
+  "punjabi_mean_margin": 10.1117
+}

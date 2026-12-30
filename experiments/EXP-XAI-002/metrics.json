@@ -1,0 +1,11 @@
+{
+  "experiment_id": "EXP-XAI-002",
+  "total_explanations_generated": 575,
+  "exact_match_count": 575,
+  "exact_match_rate": 1.0,
+  "max_score_abs_error": 0.0,
+  "mean_score_abs_error": 0.0,
+  "max_margin_abs_error": 1.7053025658242404e-12,
+  "mean_margin_abs_error": 1.738960666285572e-13,
+  "max_mean_contrast_abs_error": 1.0658141036401503e-12
+}

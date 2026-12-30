@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-LANG-004",
+  "summary": [
+    {
+      "script": "Hindi (Devanagari, PIB test)",
+      "n": 259,
+      "accuracy": 0.9459,
+      "macro_f1": 0.9458,
+      "method": "native_devanagari"
+    },
+    {
+      "script": "Punjabi (Gurmukhi, PIB zero-shot)",
+      "n": 316,
+      "accuracy": 0.7658,
+      "macro_f1": 0.7574,
+      "method": "gurmukhi_to_devanagari"
+    },
+    {
+      "script": "Roman Hindi (Approach A)",
+      "n": 16,
+      "accuracy": 0.375,
+      "macro_f1": 0.3271,
+      "method": "transliteration"
+    },
+    {
+      "script": "Roman Hindi (Approach B)",
+      "n": 16,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "method": "language_aware"
+    },
+    {
+      "script": "Roman Punjabi (Approach A)",
+      "n": 16,
+      "accuracy": 0.375,
+      "macro_f1": 0.3819,
+      "method": "transliteration"
+    },
+    {
+      "script": "Roman Punjabi (Approach B)",
+      "n": 16,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "method": "language_aware"
+    }
+  ]
+}

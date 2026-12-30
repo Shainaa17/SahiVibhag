@@ -1,0 +1,86 @@
+{
+  "experiment_id": "EXP-VOICE-003",
+  "note": "Synthetic token-drop simulation on real PIB texts (not human audio).",
+  "results": [
+    {
+      "language": "hi",
+      "simulated_token_drop_rate": 0.0,
+      "n": 259,
+      "accuracy": 0.9459,
+      "macro_f1": 0.9458,
+      "failures": 0
+    },
+    {
+      "language": "hi",
+      "simulated_token_drop_rate": 0.1,
+      "n": 259,
+      "accuracy": 0.9498,
+      "macro_f1": 0.9497,
+      "failures": 0
+    },
+    {
+      "language": "hi",
+      "simulated_token_drop_rate": 0.2,
+      "n": 259,
+      "accuracy": 0.9305,
+      "macro_f1": 0.9308,
+      "failures": 0
+    },
+    {
+      "language": "hi",
+      "simulated_token_drop_rate": 0.3,
+      "n": 259,
+      "accuracy": 0.9151,
+      "macro_f1": 0.9148,
+      "failures": 0
+    },
+    {
+      "language": "hi",
+      "simulated_token_drop_rate": 0.4,
+      "n": 259,
+      "accuracy": 0.9151,
+      "macro_f1": 0.9137,
+      "failures": 0
+    },
+    {
+      "language": "pa",
+      "simulated_token_drop_rate": 0.0,
+      "n": 316,
+      "accuracy": 0.7658,
+      "macro_f1": 0.7574,
+      "failures": 0
+    },
+    {
+      "language": "pa",
+      "simulated_token_drop_rate": 0.1,
+      "n": 316,
+      "accuracy": 0.7405,
+      "macro_f1": 0.7304,
+      "failures": 0
+    },
+    {
+      "language": "pa",
+      "simulated_token_drop_rate": 0.2,
+      "n": 316,
+      "accuracy": 0.731,
+      "macro_f1": 0.7222,
+      "failures": 0
+    },
+    {
+      "language": "pa",
+      "simulated_token_drop_rate": 0.3,
+      "n": 316,
+      "accuracy": 0.7215,
+      "macro_f1": 0.7123,
+      "failures": 0
+    },
+    {
+      "language": "pa",
+      "simulated_token_drop_rate": 0.4,
+      "n": 316,
+      "accuracy": 0.7184,
+      "macro_f1": 0.7067,
+      "failures": 0
+    }
+  ]
+}

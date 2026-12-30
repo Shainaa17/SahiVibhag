@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-VOICE-002",
+  "status": "pending_human_audio_corpus",
+  "language": "Punjabi",
+  "bcp47": "pa-IN",
+  "wer": null,
+  "cer": null,
+  "note": "No genuine recorded human speech audio corpus is available in this environment. No metrics were fabricated."
+}

@@ -1,0 +1,5 @@
+{
+  "experiment_id": "EXP-XAI-002",
+  "threshold": 1e-07,
+  "formula": "sum_{j: x_j > 0} x_j * feature_log_prob_[c, j] == _joint_log_likelihood(x)[c]"
+}

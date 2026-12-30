@@ -1,0 +1,23 @@
+{
+  "experiment_id": "EXP-LETTER-004",
+  "total_drafts": 24,
+  "ministries_covered": 8,
+  "output_languages": [
+    "en",
+    "hi",
+    "pa"
+  ],
+  "section_completeness_rate": 1.0,
+  "fact_preservation_rate": 1.0,
+  "unsupported_email_or_url_rate": 0.0,
+  "validation_pass_rate": 1.0,
+  "mean_gen_latency_ms": 0.0471,
+  "pdf_success_rate": 1.0,
+  "pdf_mean_bytes": 29157.1,
+  "pdf_mean_latency_ms": 15.5924,
+  "font_sources": [
+    "C:\\Windows\\Fonts\\Nirmala.ttc",
+    "registered"
+  ],
+  "human_quality_eval": "not_conducted_automated_checks_only"
+}

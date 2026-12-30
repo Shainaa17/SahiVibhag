@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP-LANG-001",
+  "n_samples": 112,
+  "detection_accuracy": 1.0,
+  "detection_macro_f1": 1.0,
+  "per_script_accuracy": {
+    "hi": 1.0,
+    "pa": 1.0,
+    "hi-Latn": 1.0,
+    "pa-Latn": 1.0
+  }
+}

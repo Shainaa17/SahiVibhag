@@ -1,0 +1,25 @@
+ministry,output_lang,pdf_bytes,pdf_header_valid,font_source,pdf_latency_ms
+Agriculture,en,27926,1,C:\Windows\Fonts\Nirmala.ttc,211.8027
+Agriculture,hi,31153,1,registered,9.361
+Agriculture,pa,35165,1,registered,8.5996
+Health,en,26874,1,registered,6.8931
+Health,hi,34897,1,registered,7.0928
+Health,pa,30314,1,registered,8.5145
+Railways,en,22958,1,registered,6.1421
+Railways,hi,31256,1,registered,7.0904
+Railways,pa,30086,1,registered,7.5995
+Education,en,22949,1,registered,5.7037
+Education,hi,31102,1,registered,7.3007
+Education,pa,30074,1,registered,6.691
+Finance,en,22946,1,registered,8.3431
+Finance,hi,31122,1,registered,6.4978
+Finance,pa,30067,1,registered,6.9096
+Road Transport,en,22964,1,registered,5.5699
+Road Transport,hi,31140,1,registered,6.8574
+Road Transport,pa,30316,1,registered,6.3808
+Rural Development,en,27038,1,registered,6.8826
+Rural Development,hi,31164,1,registered,7.5975
+Rural Development,pa,34054,1,registered,7.1262
+Labour,en,22982,1,registered,6.2073
+Labour,hi,31128,1,registered,6.4859
+Labour,pa,30095,1,registered,6.5681

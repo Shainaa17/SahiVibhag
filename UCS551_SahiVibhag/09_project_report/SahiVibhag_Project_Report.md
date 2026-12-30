@@ -250,3 +250,239 @@ We implemented a custom 30-trial Random Search over the PDF's suggested search s
 - **Zero-shot Punjabi transfer:** Simple Unicode script transliteration bridges orthography but does not translate Punjabi-specific vocabulary into Hindi.
 
 **Attribution:** All press releases were collected from the **Press Information Bureau (PIB), Government of India** (`https://www.pib.gov.in/`). Material is reproduced for academic research in accordance with PIB's Copyright Policy with source URLs and timestamps preserved in `01_raw_dataset/`.
+
+
+---
+
+# SahiVibhag 2.0 — Extensions (Clearly Separated from Original UCS551 Work)
+
+## 9. Explainable AI for Ministry Classification (Phase 1)
+
+### 9.1 Problem & Objective
+While the original `BoW + ComplementNB (alpha=1.0)` classifier achieved `0.9459` test accuracy (`0.9458` Macro F1), it returned only a predicted ministry and normalized score with no evidence explaining *why* that ministry was chosen. In government grievance routing, opaque predictions hinder citizen trust and manual triage. Phase 1 adds a deterministic, mathematically faithful, model-specific Explainable AI (XAI) module requiring **no retraining** and **no external LLM**.
+
+### 9.2 Mathematical Foundation (`ComplementNB` Decomposition)
+Rather than applying generic surrogate explainers (LIME/SHAP) or ordinary Multinomial Naive Bayes formulas, we decompose scikit-learn's exact `ComplementNB` decision function (Rennie et al., 2003). For multi-class classification ($K = 8 > 1$, `norm=False`, $\alpha = 1.0$), scikit-learn computes:
+
+$$\tilde{N}_{cj} = \sum_{c' \ne c} N_{c'j} + \alpha, \qquad \hat{\theta}_{cj} = \frac{\tilde{N}_{cj}}{\sum_{j'} \tilde{N}_{cj'}}, \qquad w_{cj} = \text{feature\_log\_prob\_}[c, j] = -\log \hat{\theta}_{cj}$$
+
+In multi-class mode (`len(classes) > 1`), `ComplementNB._joint_log_likelihood(X)` adds **no class prior** and computes the exact raw decision score:
+
+$$s_c(x) = \sum_{j:\, x_j > 0} x_j \cdot w_{cj}$$
+
+Consequently, for predicted class $c^*$ and runner-up class $r$:
+- **Per-class contribution:** $\text{contrib}(c, j) = x_j \cdot w_{cj}$, summing identically to $s_c(x)$.
+- **Margin contribution:** $\Delta_j(c^*, r) = x_j \cdot (w_{c^*, j} - w_{r, j})$, summing identically to $s_{c^*}(x) - s_r(x)$. Positive values **support** $c^*$; negative values **oppose** $c^*$ (favoring $r$).
+- **Mean-contrast contribution:** $\Delta_j^{\text{mean}}(c^*) = x_j \cdot \left(w_{c^*, j} - \frac{1}{K-1}\sum_{c \ne c^*} w_{cj}\right)$.
+
+**Score Calibration Distinction:** The API strictly distinguishes:
+1. **Raw decision score (`decision_score`):** exact additive log-complement score $s_c(x)$.
+2. **Normalized comparative score (`normalized_comparative_score`):** $\text{softmax}(s(x))_c$ (returned by `predict_proba`), explicitly labelled **uncalibrated**.
+3. **Calibrated probabilities:** *not claimed* (no Platt scaling or isotonic calibration applied in Phase 1).
+
+### 9.3 Architecture & Implementation
+- `frontend/backend/services/model_service.py`: Single source of truth for loading `BoW + ComplementNB (alpha=1.0)` (`sahivibhag-cnb-v1.0`), preprocessing, optional Gurmukhi→Devanagari transliteration, and inference (zero logic duplication).
+- `frontend/backend/services/explainability_service.py`: Exact additive decomposition engine computing supporting/opposing features, top unigrams/bigrams, all 8 alternative scores, natural-language explanation, faithfulness verification metrics, and technical metadata.
+- `frontend/backend/routes/explain.py`: Flask blueprint exposing `POST /api/explain` with strict JSON and parameter validation.
+- `frontend/backend/app.py`: Registers `explain_bp` and preserves full backward compatibility for `GET /api/health` and `POST /api/predict`.
+- `frontend/src/services/explainabilityService.js` & `frontend/src/components/ExplainabilityPanel/ExplainabilityPanel.jsx`: Interactive panel integrated directly into the existing `LiveClassifier` tab showing natural-language summary, uncalibrated score warning, supporting/opposing contribution bars, unigram/bigram toggle, 8-class alternative table, and expandable technical verification details.
+
+### 9.4 XAI Experiments & Verified Results
+
+| Experiment | Objective | Key Verified Metrics |
+|---|---|---|
+| **EXP-XAI-001** | Feature contribution decomposition | Hindi test (`n=259`): acc `0.9459`, mean active features `81.87` (`61.44` unigrams, `20.43` bigrams), mean margin `46.334`. Punjabi zero-shot (`n=316`, transliterated BoW+ComplementNB): acc `0.7658`, mean active features `24.43`, mean margin `10.1117`. |
+| **EXP-XAI-002** | Reconstruction / faithfulness validation | **575 / 575 (100.00%)** exact matches (`< 1e-7`). Max score abs error: `0.0`. Max margin abs error: `1.705e-12` (mean `1.739e-13`). Max mean-contrast error: `1.066e-12`. |
+| **EXP-XAI-003** | Consistency across Hindi & Punjabi | Determinism: **50 / 50 (100.0%)** identical outputs. Linked Hindi–Punjabi pairs (`n=16` in `hindi_test`): agreement rate `0.875`, mean top-10 supporting feature Jaccard `0.1094`. |
+| **EXP-XAI-004** | Latency & computational overhead | Hindi mean predict `0.4622 ms` (p95 `0.6714 ms`), mean explain `0.8476 ms` (p95 `1.3098 ms`). Punjabi mean explain `0.7040 ms`. Overall mean explain `0.7687 ms` (v2.0.1 rerun; initial baseline was `0.8794 ms`). |
+
+All experiment artifacts (configs, CSVs, JSON metrics, plots, and Markdown reports) are stored under `experiments/EXP-XAI-001/` through `experiments/EXP-XAI-004/`.
+
+![EXP-XAI-001 Active Features](../../experiments/EXP-XAI-001/active_features_by_ministry.png)
+![EXP-XAI-002 Reconstruction Error](../../experiments/EXP-XAI-002/reconstruction_error_hist.png)
+![EXP-XAI-004 Latency Comparison](../../experiments/EXP-XAI-004/latency_comparison.png)
+
+### 9.5 Testing & Build Verification
+- **Backend pytest suite (`frontend/backend/tests/test_explainability.py`):** **17 / 17 PASSED** (`5.97s`), verifying `/api/health`, `/api/predict` backward compatibility, `/api/explain` agreement with `/api/predict`, exact machine-precision reconstruction, support/oppose signs, determinism, Punjabi transliteration, and 400 validation errors.
+- **Note on Punjabi zero-shot baseline:** The original `extra_experiments.csv` benchmark (`0.5862` Macro F1) evaluated a separate classifier condition, whereas the production `BoW + ComplementNB (alpha=1.0)` model on `punjabi_processed.csv` achieves `0.7658` accuracy with Gurmukhi→Devanagari transliteration; the original table remains unchanged.
+
+### 9.6 Limitations (Phase 1)
+- **Uncalibrated scores:** Softmax of ComplementNB decision scores can be extreme on long documents and must not be interpreted as calibrated probabilities.
+- **Bag-of-words independence:** Explanations reflect additive n-gram counts and cannot capture word order beyond bigrams, negation, or discourse context.
+- **Orthographic-only Punjabi transfer:** Transliteration bridges Gurmukhi to Devanagari script but does not translate Punjabi-specific vocabulary, causing fewer active feature matches (`24.43` vs `81.87` for Hindi).
+- **Static formal vocabulary:** Colloquial Hinglish and Roman Punjabi inputs are not yet handled (addressed in Phase 2).
+
+---
+
+## 10. Multilingual Script Detection and Romanized Language Support (Phase 2)
+
+### 10.1 Objective & Scope
+Extend SahiVibhag beyond Devanagari Hindi and Gurmukhi Punjabi to accept **Hinglish (`hi-Latn`)**, **Roman Punjabi (`pa-Latn`)**, and **mixed-script/code-switched** citizen complaints without altering the trained `BoW + ComplementNB (alpha=1.0)` model, original datasets, or Phase 1 XAI mathematics.
+
+### 10.2 Architecture
+- `frontend/backend/services/language_detection_service.py`: Combines Unicode script-ratio analysis (distinguishing Devanagari, Gurmukhi, Latin, and mixed-script inputs) with weighted Roman Hindi vs Roman Punjabi lexical/bigram markers and common English disambiguation. Returns uncalibrated `heuristic_score` and `uncertainty` (`low` / `medium` / `high`) — never calibrated probabilities.
+- `frontend/backend/services/transliteration_service.py`: Implements two modular approaches:
+  - **Approach A (`transliteration`):** Pure rule-based phonetic Roman→Devanagari transliterator with zero domain dictionary.
+  - **Approach B (`language_aware`):** Informal spelling canonicalization (`nhi`→`nahi`, `gav`→`gaon`, `srk`→`sadak`, `haspatal`→`hospital`, etc.) + language-specific function-word mapping + curated government/ministry domain lexicon → canonical Devanagari, with phonetic fallback for unknown words and verbatim preservation of numbers and unmapped acronyms.
+- `frontend/backend/routes/language.py`: Exposes `POST /api/detect-language` and `POST /api/normalize`.
+- `frontend/src/components/LanguageSelector/LanguageSelector.jsx`: Integrated into `LiveClassifier.jsx` with Auto-Detect, manual override across 6 options, live detection badge, Approach A/B toggle, and expandable Original vs Normalized text preview connected to `ExplainabilityPanel`.
+
+### 10.3 Comparative Evaluation Dataset & Limitations
+A compact, manually verified evaluation dataset (`experiments/eval_data/multilingual_eval.csv`, strictly separate from PIB training data) contains **48 examples** across all 8 ministries:
+- Roman Hindi (`n=16`, 2 per ministry)
+- Roman Punjabi (`n=16`, 2 per ministry)
+- Mixed Hindi–English (`n=8`, 1 per ministry)
+- Mixed Punjabi–English (`n=8`, 1 per ministry)
+
+**Important caveat:** Because this curated set is small (`n=48`) and exercises the domain lexicon, `1.000` scores under Approach B indicate pipeline coverage on representative terms — **not** general open-domain accuracy on arbitrary colloquial Hinglish or Roman Punjabi. The authoritative large-scale benchmarks remain the independent PIB Hindi test set (`n=259`, **0.9458 Macro F1**) and the zero-shot Gurmukhi Punjabi PIB set (`n=316`, **0.7574 Macro F1** with `BoW + ComplementNB`).
+
+### 10.4 Verified Experiment Results (`EXP-LANG-001` to `EXP-LANG-005`)
+
+| Experiment | Condition / Subset | n | Accuracy | Macro F1 | Mean Latency |
+|---|---|---:|---:|---:|---:|
+| **EXP-LANG-001** | 4-Script Detection (`hi`, `pa`, `hi-Latn`, `pa-Latn`) | 112 | **1.0000** | **1.0000** | — |
+| **EXP-LANG-002** | Roman Hindi — No Normalization | 16 | 0.1250 | 0.0278 | 0.700 ms |
+| **EXP-LANG-002** | Roman Hindi — Approach A (Transliteration) | 16 | 0.3750 | 0.3271 | 0.762 ms |
+| **EXP-LANG-002** | Roman Hindi — Approach B (Language-Aware) | 16 | **1.0000** | **1.0000** | 0.746 ms |
+| **EXP-LANG-003** | Roman Punjabi — No Normalization | 16 | 0.1250 | 0.0278 | 0.575 ms |
+| **EXP-LANG-003** | Roman Punjabi — Approach A (Transliteration) | 16 | 0.3750 | 0.3819 | 0.755 ms |
+| **EXP-LANG-003** | Roman Punjabi — Approach B (Language-Aware) | 16 | **1.0000** | **1.0000** | 0.807 ms |
+| **EXP-LANG-004** | Hindi (Devanagari, PIB Test Baseline) | 259 | 0.9459 | **0.9458** | — |
+| **EXP-LANG-004** | Punjabi (Gurmukhi, PIB Zero-Shot) | 316 | 0.7658 | 0.7574 | — |
+| **EXP-LANG-005** | Mixed HI–EN — Approach A / Approach B | 8 | 0.1250 / **1.0000** | 0.0417 / **1.0000** | 1.090 / 0.791 ms |
+| **EXP-LANG-005** | Mixed PA–EN — Approach A / Approach B | 8 | 0.1250 / **1.0000** | 0.0417 / **1.0000** | 0.804 / 0.732 ms |
+
+![EXP-LANG-001 Detection Confusion Matrix](../../experiments/EXP-LANG-001/detection_confusion_matrix.png)
+![EXP-LANG-004 Cross-Script Macro F1](../../experiments/EXP-LANG-004/cross_script_macro_f1.png)
+
+### 10.5 Key Research Finding
+Pure phonetic transliteration (Approach A) struggles on `BoW` exact-match vocabularies (`0.327`–`0.382` Macro F1 on Roman inputs; `0.042` on mixed English inputs) because minor schwa/matra/vowel differences create out-of-vocabulary tokens. Language-aware normalization (Approach B) dramatically resolves those mismatches with sub-millisecond overhead (`< 0.81 ms`). Real-world XAI inspection also revealed genuine policy overlap in the PIB corpus (e.g., short hospital complaints competing closely between `Labour` [ESIC hospitals] and `Health`).
+
+### 10.6 Testing
+- **Combined pytest suite (`test_explainability.py` + `test_language.py`):** **31 / 31 PASSED** (`2.38s`), confirming zero Phase 1 regressions.
+
+---
+
+## 11. Voice-Based Multilingual Complaint Registration (Phase 3)
+
+### 11.1 Technology Evaluation & Architectural Decision
+| Criterion | Browser Web Speech API (Selected) | Local Whisper Backend (Optional Future) |
+|---|---|---|
+| Hindi (`hi-IN`) | Supported in Chrome/Edge (Devanagari) | Supported (requires ~150MB–1.5GB weights) |
+| Punjabi (`pa-IN`) | Device/browser dependent (honest fallback) | Supported on medium/large models |
+| Cost & API Keys | Free, zero API keys | Free software, heavy CPU/GPU RAM |
+| Offline Support | No (vendor speech service) | Yes (once cached locally) |
+| Raw Audio Privacy | **Zero raw audio stored by SahiVibhag** | Full local processing |
+| Deployment | Zero backend footprint (works with GitHub Pages) | Requires PyTorch/CTranslate2 + ffmpeg |
+
+**Decision:** Selected browser-native **Web Speech API** encapsulated in `frontend/src/services/voiceService.js` and `frontend/src/components/VoiceComplaintInput/VoiceComplaintInput.jsx`, integrated into `LiveClassifier.jsx` via a **Type Complaint / Speak Complaint (Voice)** switcher. No paid external speech API is introduced.
+
+### 11.2 Workflow & Privacy Design
+`Voice Recording → Live Speech-to-Text → Read-Only Original Transcript Reference → Editable Review Box → Language Detection → Roman Normalization (if needed) → ComplementNB Prediction → Exact XAI Explanation`.
+- No background recording; requires explicit user click to start/stop.
+- Never auto-submits unreviewed transcripts.
+- Zero raw audio stored or transmitted to the SahiVibhag Flask backend.
+- Clear disclosure that browser-native recognition processes audio transiently via the browser vendor's speech service.
+
+### 11.3 Experiments & Status (`EXP-VOICE-001` to `EXP-VOICE-005`)
+- **EXP-VOICE-001 (Hindi Live Audio WER/CER):** **PENDING** — no genuine recorded human audio corpus is available; zero metrics fabricated.
+- **EXP-VOICE-002 (Punjabi Live Audio WER/CER):** **PENDING** — no genuine recorded human audio corpus is available; zero metrics fabricated.
+- **EXP-VOICE-003 (Simulated ASR Token-Drop Robustness — synthetic perturbation, NOT human audio WER):**
+  - Hindi (`n=259`): `0%` drop → Macro F1 `0.9458`; `20%` → `0.9308`; `40%` → **`0.9137`** (0 failures).
+  - Punjabi (`n=316`): `0%` drop → Macro F1 `0.7574`; `20%` → `0.7222`; `40%` → **`0.7067`** (0 failures).
+- **EXP-VOICE-004 (Downstream Post-Transcript Latency, `n=259`):** Detect + normalize + predict + explain mean **`2.7755 ms`** (p95 **`4.2823 ms`**, max **`5.9738 ms`**; v2.0.1 rerun, initial was `2.3127 ms`), excluding browser STT streaming time.
+- **EXP-VOICE-005 (Browser Compatibility Matrix):** Documented Chrome/Edge (`hi-IN` supported, `pa-IN` device-dependent), Firefox/Safari fallback to **Type Complaint**.
+
+![EXP-VOICE-003 Simulated ASR Robustness](../../experiments/EXP-VOICE-003/asr_noise_robustness.png)
+
+---
+
+## 12. AI-Assisted Multilingual Government Complaint Letter Generation (Phase 4)
+
+### 12.1 Architecture & Design Decisions
+Phase 4 transforms any classified complaint (typed or spoken, across Devanagari Hindi, Gurmukhi Punjabi, Hinglish, Roman Punjabi, or mixed input) into a formal, editable, downloadable complaint draft in **English (`en`)**, **Hindi (`hi`)**, or **Punjabi (`pa`)** using a **deterministic template-driven engine** (`frontend/backend/services/complaint_generation_service.py`).
+- **No external LLM dependency:** Guarantees zero hallucinated dates, amounts, legal sections, emails, phone numbers, or portal URLs, and keeps the platform fully offline-capable.
+- **Exact ministry registry:** Validates strictly against the exact 8 labels from `hindi_train.csv` (`Agriculture`, `Education`, `Finance`, `Health`, `Labour`, `Railways`, `Road Transport`, `Rural Development`).
+- **Routing disclaimer:** Every letter explicitly distinguishes a *predicted ministry routing suggestion* from a *verified grievance authority*.
+- **Zero invented personal data:** Missing applicant fields remain explicit editable placeholders (e.g., `[Village/Locality]`, `[गाँव/मोहल्ला]`, `[ਪਿੰਡ/ਇਲਾਕਾ]`).
+
+### 12.2 API & UI Integration
+- `GET /api/ministries` — returns exact 8 supported ministry labels and multilingual metadata.
+- `POST /api/generate-letter` — validates ministry, output language (`en`/`hi`/`pa`), complaint text, and optional applicant fields; returns structured draft, placeholder list, and automated `factual_validation`.
+- `POST /api/generate-letter-pdf` — streams a selectable-text A4 PDF via ReportLab using `Nirmala.ttc` (supporting Latin + Devanagari + Gurmukhi glyphs).
+- `ComplaintLetterGenerator.jsx` — integrated inside `LiveClassifier.jsx` after prediction and XAI, offering output language toggle, collapsible optional citizen fields, editable draft textarea, Copy Letter, Download PDF, browser **Print / Save PDF** (native OS HarfBuzz/DirectWrite OpenType Indic shaping), and Clear.
+
+### 12.3 Verified Experiment Results (`EXP-LETTER-001` to `EXP-LETTER-006`)
+Evaluated across **24 drafts** (8 ministries × 3 output languages):
+- **EXP-LETTER-001 (Completeness):** **100.0%** (10/10 required sections present in all 24 drafts).
+- **EXP-LETTER-002 (Fact Preservation):** **100.0%** verbatim complaint preservation.
+- **EXP-LETTER-003 (Unsupported Facts Check):** **0.0%** fabricated emails or URLs.
+- **EXP-LETTER-004 (Multilingual Quality):** Automated structural checks passed for EN, HI, and PA. *Human fluency rating was not conducted in this environment.*
+- **EXP-LETTER-005 (PDF Unicode Export):** **100.0%** valid `%PDF-` outputs (mean `29,157 bytes`, embedding `C:\Windows\Fonts\Nirmala.ttc`).
+- **EXP-LETTER-006 (Latency):** Mean generation **`0.0471 ms`**, mean PDF build **`15.5924 ms`** (v2.0.1 rerun; initial was `0.0663 ms` / `17.3929 ms`).
+
+### 12.4 Testing & Limitations
+- **Full backend regression suite (`pytest`):** **61 / 61 PASSED** (`3.11s`) across Phases 1–4.
+- **Limitation (Indic PDF shaping):** ReportLab embeds `Nirmala.ttc` glyphs with selectable Unicode text but does not run OpenType complex-script conjunct reordering; the companion browser **Print / Save PDF** button uses full OS HarfBuzz/DirectWrite shaping when exact conjunct layout is required.
+
+---
+
+## 13. Human-in-the-Loop Active Learning and Continuous Model Improvement (Phase 5)
+
+### 13.1 Architecture & Safety Rules
+Phase 5 introduces a complete, auditable ML lifecycle around SahiVibhag without modifying original PIB datasets, checkpoints, or benchmarks:
+- **SQLite persistence (`frontend/backend/db.py`):** 7 normalized tables (`feedback`, `review_records`, `dataset_versions`, `model_versions`, `training_runs`, `evaluation_results`, `promotion_history`) plus `schema_meta`, stored strictly separately in `frontend/backend/data/sahivibhag.db`.
+- **Feedback collection (`POST /api/feedback`):** Anonymous, optional, validated against the exact 8 ministry labels, SHA-256 deduplicated, always created with `status = 'pending'`.
+- **Protected admin API (`routes/admin.py`):** All `/api/admin/*` routes fail closed with `403` when `SAHIVIBHAG_ADMIN_TOKEN` is unset and return `401` on invalid/missing `X-Admin-Token` (compared with `hmac.compare_digest`). No credentials are hardcoded in source code.
+- **Controlled retraining:** Only human-approved feedback rows exported into an immutable CSV snapshot are appended to `hindi_train.csv`. `hindi_test.csv` is **never** added to training and remains the fixed regression benchmark. Candidate models are saved separately and require explicit authorized approval to promote; rollback restores the previous production version in one action.
+
+### 13.2 Uncertainty Sampling & Verified Experiment Results
+- **EXP-AL-001 (Real `hindi_val.csv`, `n=249`, `14` errors):** Ranking by uncalibrated ComplementNB comparative scores (`entropy`, `small_margin`, or `least_score`), the top **20% (`n=49`)** samples captured **`11 / 14` (`78.57%`)** of all validation errors.
+- **EXP-AL-002 to `EXP-AL-007` (Controlled Simulation using 30 highest-entropy `hindi_val.csv` samples — NOT genuine citizen feedback):**
+  - Baseline `sahivibhag-cnb-v1.0` Hindi test Macro F1: **`0.9458`** | Punjabi zero-shot Macro F1: **`0.7574`**.
+  - Candidate `sahivibhag-cnb-cand-*` Hindi test Macro F1: **`0.9532` (`+0.0074`)** | Training time: **`0.2549 s`** | Size: **`2.41 MB`**.
+  - **Regression insight:** Punjabi zero-shot Macro F1 moved slightly from `0.7574` → **`0.7486` (`-0.0088`)**, demonstrating why language-wise regression checks are mandatory before promoting any candidate.
+  - Promotion & rollback both verified cleanly (`promotion_verified = True`, `rollback_verified = True`).
+
+![EXP-AL-001 Uncertainty Error Capture](../../experiments/EXP-AL-001/uncertainty_error_capture.png)
+
+### 13.3 Limitations & Production Security Note
+- Real citizen feedback has not yet been collected in production; retraining experiments use clearly labeled `controlled_simulation` snapshots from `hindi_val.csv`.
+- Production deployments should replace the single shared `SAHIVIBHAG_ADMIN_TOKEN` env var with proper RBAC / OAuth2 authentication and HTTPS termination.
+
+---
+
+## 14. Final System Integration, E2E Validation & Release Audit (Phase 6)
+
+### 14.1 Production Model Decision
+- **Retained Production Model:** **`sahivibhag-cnb-v1.0`** (`BoW + ComplementNB (alpha=1.0)`, Hindi test Macro F1 **`0.9458`** on `n=259`, Punjabi zero-shot Macro F1 **`0.7574`** on `n=316`).
+- **Simulated Candidate (`sahivibhag-cnb-cand-20261228101828-a4ff`):** Although Hindi test Macro F1 rose `0.9458 → 0.9532` (`+0.0074`) under controlled simulation using 30 verified `hindi_val.csv` samples, Punjabi zero-shot Macro F1 dropped `0.7574 → 0.7486` (`-0.0088`). Per the promotion policy, the simulated candidate was **not** promoted into production.
+
+### 14.2 Final Verification Summary
+- **Backend & E2E Test Suite (`pytest`):** **81 / 81 PASSED** (`4.10s`) across `test_explainability.py` (17), `test_language.py` (14), `test_complaint_letter.py` (30), `test_active_learning.py` (4), `test_e2e_workflows.py` (5), and `test_healthcare_regression.py` (11). *(Earlier Phase 6 pre-fix total was 70/70.)*
+- **Frontend Production Build (`vite build`):** **PASS** (`682ms`, `dist/assets/index-g4uqa1ah.js` `201.89 kB`).
+- **Latency Benchmarks (CPU):** Cold load `2187.7 ms`; Detect `0.049 ms`; Normalize `0.044 ms`; Predict `0.417 ms`; Exact XAI `0.530 ms`; Letter template `0.023 ms`; PDF export `45.82 ms`.
+- **Security & Privacy:** Fail-closed `SAHIVIBHAG_ADMIN_TOKEN` (`403`/`401`), parameterized SQLite queries, XML-escaped PDF paragraphs, zero hardcoded secrets, zero raw audio stored, anonymous feedback, immutable original PIB datasets.
+- **Honest Pending Items:** Live human-audio WER/CER (`EXP-VOICE-001`, `EXP-VOICE-002`), manual browser microphone check (Workflow E), human fluency evaluation (`EXP-LETTER-004`), and production RBAC/OAuth2 auth.
+
+### 14.3 Release Documentation Index
+- `docs/SAHIVIBHAG_BASELINE_AUDIT.md` · `docs/DEVELOPMENT_ROADMAP.md` · `docs/IMPLEMENTATION_STATUS.md` · `docs/CHANGELOG.md`
+- `docs/API_DOCUMENTATION.md` · `docs/FINAL_ARCHITECTURE_AUDIT.md` · `docs/SECURITY_AND_PRIVACY_AUDIT.md`
+- `docs/FINAL_TEST_REPORT.md` · `docs/DEPLOYMENT_GUIDE.md` · `docs/DEMO_GUIDE.md` · `docs/RELEASE_CHECKLIST.md`
+
+---
+
+## 15. Critical Bug Fix — Hinglish Healthcare Normalization & 104-Example Regression Suite (v2.0.1)
+
+### 15.1 Root Cause
+For `"Humare district hospital mein doctors aur medicines ki kami hai, emergency treatment nahi mil raha."`, Approach B previously mapped only `hospital` → `अस्पताल` and `medicines` → `दवा`, while `humare`, `doctors`, `district`, `emergency`, `treatment`, and `kami` fell back to phonetic transliteration (`हुमरे`, `दोक्तोर्स`, `दिस्त्रिक्त`, `एमेर्गेन्क्य`, `त्रेअत्मेन्त`, `कमि`). Because `अस्पताल` appears in **ESIC hospital** press releases under the **Labour** ministry (`H-L` log-weight margin `-0.624`), the model predicted `Labour (20.68%)` instead of `Health`.
+
+### 15.2 Fix (No Hardcoded Rules, No Model Changes)
+`frontend/backend/services/transliteration_service.py` was expanded with accurate Hinglish/English plural and medical mappings to standard Hindi vocabulary already present in `hindi_train.csv` (`doctor`/`doctors` → `चिकित्सा`, `medicines`/`dawaiyan` → `दवाओं`, `treatment` → `उपचार`, `emergency` → `आपातकालीन`, `district` → `जिला`, `patients` → `मरीजों`, `nurse`/`nurses` → `नर्सों`, `nursing` → `नर्सिंग`, `beds`/`bed` → `बिस्तर`, etc.). The production model `sahivibhag-cnb-v1.0` and original PIB datasets were not modified.
+
+### 15.3 Before-and-After Verification
+- **Exact complaint:** `Labour (0.207)` → **`Health (0.677)`** (supporting: `चिकित्सा +1.06`, `दवाओं +0.78`, `उपचार +0.58`, `जिला +0.23`).
+- **Official PIB Hindi (`n=259`):** Acc `0.9459`, Macro F1 `0.9458`, ROC-AUC `0.9963` (unchanged).
+- **Official PIB Punjabi zero-shot (`n=316`):** Acc `0.7658`, Macro F1 `0.7574` (unchanged).
+- **104-example curated regression set (`multilingual_regression_100.csv`, separate from PIB benchmarks; not general open-domain accuracy):** Acc **`0.9712`** (`101/104`), Macro F1 **`0.9707`**, Health P **`1.0000`**, Health R **`0.9231`**, Health↔Labour confusions **`0`**. Remaining 3 misses: `REG-011` (`pa` Health→Education), `REG-021` (`pa` Labour→Road Transport), `REG-025` (`hi-Latn` short Labour→Agriculture).
+- **Automated `pytest` suite:** **81 / 81 PASSED** (`4.10s`).

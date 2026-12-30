@@ -31,3 +31,8 @@ Thumbs.db
 
 frontend/node_modules/
 frontend/dist/
+
+# SahiVibhag 2.0 runtime database & candidate artifacts
+frontend/backend/data/*.db
+frontend/backend/data/artifacts/*.pkl
+frontend/backend/data/datasets/*.csv

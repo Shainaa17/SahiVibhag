@@ -1,0 +1,25 @@
+ministry,input_lang,output_lang,sections,verbatim_preserved,unsupported_emails,unsupported_urls,validation_passed,placeholders_count,gen_latency_ms
+Agriculture,hi,en,10,1,0,0,1,8,0.0644
+Agriculture,hi,hi,10,1,0,0,1,8,0.0642
+Agriculture,hi,pa,10,1,0,0,1,8,0.0729
+Health,pa,en,10,1,0,0,1,8,0.0597
+Health,pa,hi,10,1,0,0,1,8,0.0395
+Health,pa,pa,10,1,0,0,1,8,0.0366
+Railways,hi-Latn,en,10,1,0,0,1,8,0.0638
+Railways,hi-Latn,hi,10,1,0,0,1,8,0.0445
+Railways,hi-Latn,pa,10,1,0,0,1,8,0.0397
+Education,pa-Latn,en,10,1,0,0,1,8,0.0551
+Education,pa-Latn,hi,10,1,0,0,1,8,0.037
+Education,pa-Latn,pa,10,1,0,0,1,8,0.0376
+Finance,en,en,10,1,0,0,1,8,0.0579
+Finance,en,hi,10,1,0,0,1,8,0.0428
+Finance,en,pa,10,1,0,0,1,8,0.0363
+Road Transport,hi-Latn,en,10,1,0,0,1,8,0.0533
+Road Transport,hi-Latn,hi,10,1,0,0,1,8,0.0372
+Road Transport,hi-Latn,pa,10,1,0,0,1,8,0.0381
+Rural Development,hi,en,10,1,0,0,1,8,0.049
+Rural Development,hi,hi,10,1,0,0,1,8,0.0378
+Rural Development,hi,pa,10,1,0,0,1,8,0.0349
+Labour,en,en,10,1,0,0,1,8,0.0545
+Labour,en,hi,10,1,0,0,1,8,0.0369
+Labour,en,pa,10,1,0,0,1,8,0.0366

@@ -1,0 +1,11 @@
+{
+  "experiment_id": "EXP-XAI-001",
+  "model": "BoW + ComplementNB (alpha=1.0)",
+  "model_version": "sahivibhag-cnb-v1.0",
+  "vocabulary_size": 12562,
+  "datasets": [
+    "hindi_test.csv",
+    "punjabi_processed.csv"
+  ],
+  "top_k": 10
+}
